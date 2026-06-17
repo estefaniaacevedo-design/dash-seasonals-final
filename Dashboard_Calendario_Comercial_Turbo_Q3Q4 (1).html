@@ -1,15 +1,19 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rappi Turbo MX · Calendario Comercial Q3–Q4 2026</title>
+
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
     <script src="https://cdn.jsdelivr.net/npm/jwt-decode@3.1.2/build/jwt-decode.min.js"></script>
     <style>
         #g-login-screen { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: #f4f4f7; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 999999; font-family: Arial, sans-serif; }
         .g-card { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: center; }
         .g-hidden { display: none !important; }
     </style>
+
     <script>
-        // 1. REEMPLAZA ESTO CON TU CLIENT ID DE GOOGLE CLOUD
         const GOOGLE_CLIENT_ID = "882230098294-8vapq8rv52tlhdrq12h7kqbh6ls00m7a.apps.googleusercontent.com";
 
         function handleCredentialResponse(response) {
@@ -34,12 +38,10 @@
             window.location.reload();
         }
 
-        // Bloquear renderizado hasta verificar
         const sheet = window.document.styleSheets[0] || window.document.head.appendChild(document.createElement('style')).sheet;
         sheet.insertRule('body { display: none !important; }', 0);
 
         window.addEventListener('DOMContentLoaded', () => {
-            // Crear dinámicamente la pantalla de login para que no altere tu HTML original
             const loginDiv = document.createElement('div');
             loginDiv.id = 'g-login-screen';
             loginDiv.innerHTML = `
@@ -50,7 +52,7 @@
                 </div>
             `;
             document.body.appendChild(loginDiv);
-            sheet.deleteRule(0); // Mostrar el body original detrás de la pantalla de login
+            sheet.deleteRule(0);
 
             if (localStorage.getItem('rappi_authenticated') === 'true') {
                 mostrarDashboard();
@@ -66,15 +68,13 @@
             }
         });
     </script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rappi Turbo MX · Calendario Comercial Q3–Q4 2026</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<style>
-:root{
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <style>
+    :root{
   --turbo:#FE4715; --turbo-d:#d83508; --ink:#16263A; --ink-2:#23384f;
   --green:#1E5B4F; --green-2:#2C7A5B; --paper:#F4F1EA; --card:#ffffff;
   --line:#e7e2d8; --muted:#6b7785; --bueno:#16a34a; --regular:#f59e0b; --bau:#64748b;
