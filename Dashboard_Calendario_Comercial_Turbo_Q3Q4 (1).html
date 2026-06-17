@@ -1,6 +1,72 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/jwt-decode@3.1.2/build/jwt-decode.min.js"></script>
+    <style>
+        #g-login-screen { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: #f4f4f7; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 999999; font-family: Arial, sans-serif; }
+        .g-card { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: center; }
+        .g-hidden { display: none !important; }
+    </style>
+    <script>
+        // 1. REEMPLAZA ESTO CON TU CLIENT ID DE GOOGLE CLOUD
+        const GOOGLE_CLIENT_ID = ".googleusercontent.com";
+
+        function handleCredentialResponse(response) {
+            const responsePayload = jwt_decode(response.credential);
+            const userEmail = responsePayload.email;
+
+            if (userEmail.endsWith('@rappi.com')) {
+                localStorage.setItem('rappi_authenticated', 'true');
+                mostrarDashboard();
+            } else {
+                alert(`Acceso denegado: El correo ${userEmail} no pertenece a @rappi.com`);
+                logout();
+            }
+        }
+
+        function mostrarDashboard() {
+            document.getElementById('g-login-screen').classList.add('g-hidden');
+        }
+
+        function logout() {
+            localStorage.clear();
+            window.location.reload();
+        }
+
+        // Bloquear renderizado hasta verificar
+        const sheet = window.document.styleSheets[0] || window.document.head.appendChild(document.createElement('style')).sheet;
+        sheet.insertRule('body { display: none !important; }', 0);
+
+        window.addEventListener('DOMContentLoaded', () => {
+            // Crear dinámicamente la pantalla de login para que no altere tu HTML original
+            const loginDiv = document.createElement('div');
+            loginDiv.id = 'g-login-screen';
+            loginDiv.innerHTML = `
+                <div class="g-card">
+                    <h2>Calendario Comercial Turbo Q3Q4</h2>
+                    <p>Acceso restringido. Inicia sesión con tu cuenta de Rappi.</p>
+                    <div id="buttonDiv" style="display: flex; justify-content: center; margin-top: 20px;"></div>
+                </div>
+            `;
+            document.body.appendChild(loginDiv);
+            sheet.deleteRule(0); // Mostrar el body original detrás de la pantalla de login
+
+            if (localStorage.getItem('rappi_authenticated') === 'true') {
+                mostrarDashboard();
+            } else {
+                google.accounts.id.initialize({
+                    client_id: GOOGLE_CLIENT_ID,
+                    callback: handleCredentialResponse
+                });
+                google.accounts.id.renderButton(
+                    document.getElementById("buttonDiv"),
+                    { theme: "outline", size: "large" }
+                );
+            }
+        });
+    </script>
+    ```
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rappi Turbo MX · Calendario Comercial Q3–Q4 2026</title>
